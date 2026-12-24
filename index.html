@@ -1,0 +1,839 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Apply to rent 7305 Capitol St, Houston, TX 77011, or find rent, repair and move-in information for current tenants.">
+<link rel="canonical" href="https://7305capitol.com/">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<title>7305 Capitol Tenant Portal</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: one calm column. Sticky jump bar, then plain sections in the order a tenant needs them: pay, get in, repair, rules, utilities, emergency, contact. */
+:root{
+  --bg:#F5F6F4; --surface:#FFFFFF; --ink:#1C2629; --muted:#566669; --line:#DCE2E0;
+  --accent:#9E3B2D; --accent-ink:#FFFFFF; --teal:#24575C; --tint:#E9F0EF;
+  --alert-bg:#FBEBE7; --alert-line:#E3B4AA;
+  --font-head:"Space Grotesk","Helvetica Neue",Arial,sans-serif;
+  --font-body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#12181A; --surface:#1A2326; --ink:#E8EEEC; --muted:#9AABAD; --line:#2B3A3D;
+    --accent:#E0705F; --accent-ink:#1A0F0D; --teal:#7FC1C6; --tint:#1F2D30;
+    --alert-bg:#2E1B18; --alert-line:#6B3A32; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#12181A; --surface:#1A2326; --ink:#E8EEEC; --muted:#9AABAD; --line:#2B3A3D;
+  --accent:#E0705F; --accent-ink:#1A0F0D; --teal:#7FC1C6; --tint:#1F2D30;
+  --alert-bg:#2E1B18; --alert-line:#6B3A32; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.55;
+  padding-block:0 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.wrap{max-width:760px;margin:0 auto}
+h1,h2,h3{font-family:var(--font-head);text-wrap:balance;line-height:1.15;margin:0}
+h1{font-size:clamp(2rem,6vw,2.9rem);font-weight:700;letter-spacing:-.01em}
+h2{font-size:1.5rem;font-weight:600}
+h3{font-size:1.05rem;font-weight:600}
+p{margin:0}
+a{color:var(--teal)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+
+.top{padding-top:calc(28px + env(safe-area-inset-top,0px));padding-bottom:20px;display:grid;gap:10px}
+.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.facts{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--muted);font-size:.93rem}
+.facts span{white-space:nowrap}
+
+.alert{background:var(--alert-bg);border:1px solid var(--alert-line);border-radius:10px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start;font-size:.95rem}
+.alert strong{white-space:nowrap}
+
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin-top:14px}
+.nav ul{list-style:none;margin:0;padding:8px 0;display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin}
+.nav a{display:inline-block;white-space:nowrap;padding:7px 13px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);text-decoration:none;font-size:.9rem;font-weight:500}
+.nav a:hover{border-color:var(--teal)}
+
+section{padding-top:36px;scroll-margin-top:72px;display:grid;gap:14px}
+.lede{color:var(--muted)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:12px}
+.panel.flat{background:var(--tint);border-color:transparent}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.grid>*{min-width:0}
+
+.rent{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.rent .amt{font-family:var(--font-head);font-size:2.6rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.rent .per{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:9px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);font:600 .96rem var(--font-body);text-decoration:none;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.alt:hover{border-color:var(--teal)}
+.btn:hover{filter:brightness(1.06)}
+.methods{display:grid;gap:10px}
+.method{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.method .nm{font-weight:600}
+.method .sub{color:var(--muted);font-size:.9rem;overflow-wrap:anywhere}
+.small{font-size:.9rem;color:var(--muted)}
+
+ol.steps{margin:0;padding-left:1.25rem;display:grid;gap:8px}
+ul.plain{margin:0;padding-left:1.1rem;display:grid;gap:6px}
+dl.kv{margin:0;display:grid;grid-template-columns:minmax(110px,max-content) 1fr;gap:8px 16px}
+dl.kv dt{color:var(--muted);font-size:.92rem}
+dl.kv dd{margin:0;overflow-wrap:anywhere}
+
+form{display:grid;gap:14px}
+.field{display:grid;gap:6px}
+label,legend{font-weight:600;font-size:.92rem}
+input[type=text],select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px}
+textarea{min-height:110px;resize:vertical}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:9px;padding:9px 12px;background:var(--bg);font-weight:500;cursor:pointer}
+.opt input{accent-color:var(--accent)}
+.out{width:100%;font:.9rem/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;background:var(--bg);border:1px dashed var(--line);border-radius:8px;padding:12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+.table{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:.94rem}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+tr:last-child td{border-bottom:0}
+
+.check{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.check:last-child{border-bottom:0}
+.check input{margin-top:5px;width:18px;height:18px;accent-color:var(--accent);flex:none}
+.check label{font-weight:500;font-size:1rem}
+.check .small{display:block;font-weight:400}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--teal);width:0;transition:width .2s}
+
+footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem;display:grid;gap:6px}
+.toast{min-height:1.2em;color:var(--teal);font-weight:600;font-size:.9rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar>i{transition:none}}
+@media (max-width:480px){dl.kv{grid-template-columns:1fr}dl.kv dt{margin-top:6px}}
+
+/* Applicant side */
+.switch{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:12px;background:var(--tint)}
+.switch a{display:grid;place-items:center;min-height:44px;padding:8px;border-radius:9px;color:var(--ink);text-decoration:none;font-weight:600;text-align:center}
+.switch a[aria-current=true]{background:var(--accent);color:var(--accent-ink)}
+input[type=email],input[type=tel],input[type=number],input[type=date]{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px}
+#appForm{gap:28px}
+#appForm fieldset{gap:14px;min-width:0}
+#appForm legend{font-family:var(--font-head);font-size:1.15rem;padding:0;margin-bottom:10px}
+#appForm h4{margin:0;font-size:.98rem}
+.ll{display:grid;gap:12px;padding-top:14px;border-top:1px solid var(--line)}
+.agree{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:.96rem;cursor:pointer}
+.agree input{margin-top:4px;width:18px;height:18px;flex:none;accent-color:var(--accent)}
+.notice{font-weight:700}
+.err{color:var(--accent);font-weight:600}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">Rental home</div>
+    <h1 id="addr">7305 Capitol St</h1>
+    <div class="facts" id="facts"></div>
+    <nav class="switch" aria-label="Who are you?"><a href="#apply" id="swApply" aria-current="true">Apply to rent</a><a href="#pay" id="swTenant">Current tenants</a></nav>
+  </header>
+
+  <div data-view="apply" id="viewApply">
+  <nav class="nav" aria-label="Application sections">
+    <ul>
+      <li><a href="#apply">How it works</a></li>
+      <li><a href="#criteria">Requirements</a></li>
+      <li><a href="#documents">Documents</a></li>
+      <li><a href="#application">Application</a></li>
+      <li><a href="#ask">Questions</a></li>
+    </ul>
+  </nav>
+
+  <section id="apply">
+    <h2>Apply to rent this home</h2>
+    <div class="panel">
+      <div class="rent"><span class="amt" id="aRent"></span><span class="per">per month, 12-month lease</span></div>
+      <dl class="kv" id="aCosts"></dl>
+    </div>
+    <ol class="steps">
+      <li>Read the requirements below. They are the same for every applicant.</li>
+      <li>Fill in the application. Each person aged 18 or over who will live here sends their own.</li>
+      <li>Send it to me with your 3 latest paystubs and the other documents listed.</li>
+      <li>I check your income, call your last 3 landlords, and send you a link to a credit, eviction and background report.</li>
+      <li id="aDecision"></li>
+    </ol>
+    <div class="alert" role="note"><span><b>Protect yourself from rental scams.</b> I do not ask for rent or a deposit until you have seen the house in person and have a signed lease. If anyone asks for money sooner, call me at <b class="phoneText"></b>.</span></div>
+  </section>
+
+  <section id="criteria">
+    <h2>Tenant selection criteria</h2>
+    <p class="lede">Your application may be denied if you do not meet these requirements.</p>
+    <div class="panel"><dl class="kv" id="critList"></dl></div>
+    <div class="panel flat">
+      <h3>If you fall short on credit or rental history</h3>
+      <p id="critAlt"></p>
+    </div>
+    <div class="panel flat">
+      <h3>Vouchers are welcome</h3>
+      <p>Housing Choice and HUD-VASH voucher holders can apply. The income requirement is measured against your share of the rent, not the full rent. The housing authority must approve the rent and inspect the home before the lease starts.</p>
+    </div>
+    <p class="small">I follow federal and Texas fair housing law. Race, color, religion, sex, national origin, disability and having children play no part in the decision. Tell me if you need a reasonable accommodation at any step.</p>
+  </section>
+
+  <section id="documents">
+    <h2>Documents to send</h2>
+    <div class="panel">
+      <h3>Everyone</h3>
+      <ul class="plain">
+        <li><b>Your 3 latest paystubs</b>, in a row, showing your name, employer, pay dates and year-to-date pay</li>
+        <li><b>Your last 2 months of bank statements</b> showing the paychecks arriving</li>
+        <li><b>Phone numbers for your last 3 landlords</b>, entered in the application</li>
+        <li><b>Government photo ID</b>, shown to me in person at the tour. Do not email it.</li>
+      </ul>
+    </div>
+    <div class="grid">
+      <div class="panel"><h3>Self-employed</h3><p>In place of paystubs, send your last 2 years of tax returns and 3 months of bank statements.</p></div>
+      <div class="panel"><h3>Benefits or retirement</h3><p>In place of paystubs, send your current award letter for Social Security, VA, pension or other income.</p></div>
+      <div class="panel"><h3>New job</h3><p>Send your signed offer letter with start date and pay, plus any paystubs you have.</p></div>
+      <div class="panel"><h3>Voucher holder</h3><p>Send your voucher and the packet from your housing authority, along with proof of any income you have.</p></div>
+    </div>
+    <div class="alert" role="note"><span><b>Cover these before you send anything:</b> your Social Security number and all but the last 4 digits of any account number. I never need them by email or text.</span></div>
+  </section>
+
+  <section id="application">
+    <h2>Rental application</h2>
+    <p class="lede" id="appLede">This page does not send or store your answers. When you finish, it turns them into a message that you copy and send to me with your documents.</p>
+    <div class="panel" id="availApply" hidden>
+      <h3>Apply on Avail</h3>
+      <p>Read the requirements above first. Then create your free Avail account, fill in the application, and upload your documents there.</p>
+      <ul class="plain">
+        <li>Each person aged 18 or over applies separately.</li>
+        <li>List your last 3 landlords with phone numbers and email addresses. If you have had fewer, explain why.</li>
+        <li>Upload your 3 latest paystubs and 2 months of bank statements.</li>
+        <li>Enter your Social Security number only on Avail, for the credit and background report.</li>
+        <li>Pets are not allowed, except for service animals.</li>
+      </ul>
+      <div class="row"><a class="btn" data-avail="applyUrl" target="_blank" rel="noopener">Start my application</a></div>
+    </div>
+    <div class="panel">
+      <form id="appForm" autocomplete="on">
+        <fieldset>
+          <legend>About you</legend>
+          <div class="grid">
+            <div class="field"><label for="aName">Full legal name</label><input type="text" id="aName" autocomplete="name" required></div>
+            <div class="field"><label for="aPhone">Phone</label><input type="tel" id="aPhone" autocomplete="tel" required></div>
+            <div class="field"><label for="aEmail">Email</label><input type="email" id="aEmail" autocomplete="email" required></div>
+            <div class="field"><label for="aMove">Move-in date you want</label><input type="date" id="aMove" required></div>
+            <div class="field"><label for="aPeople">Total people who will live here</label><input type="number" id="aPeople" min="1" max="20" inputmode="numeric" required></div>
+            <div class="field"><label for="aCars">Vehicles (2 at most)</label><input type="number" id="aCars" min="0" max="10" inputmode="numeric" required></div>
+          </div>
+          <div class="field"><label for="aAnimal">Will any animal live in the home?</label><select id="aAnimal" required><option value="">Choose</option><option>No animals</option><option>Yes, a service animal</option><option>Yes, another animal needed for a disability</option><option>Yes, a pet</option></select><p class="small">Pets are not allowed, except for service animals. Do not describe any medical condition here.</p></div>
+          <div class="field"><label for="aAdults">Names of the other adults, 18 or over</label><input type="text" id="aAdults" placeholder="Write None if it is only you" required></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Income</legend>
+          <div class="grid">
+            <div class="field"><label for="aEmp">Employer or income source</label><input type="text" id="aEmp" required></div>
+            <div class="field"><label for="aJob">Job title</label><input type="text" id="aJob"></div>
+            <div class="field"><label for="aSince">Working there since</label><input type="text" id="aSince" placeholder="Month and year"></div>
+            <div class="field"><label for="aBoss">Supervisor or HR contact</label><input type="text" id="aBoss"></div>
+            <div class="field"><label for="aBossPh">Their work phone</label><input type="tel" id="aBossPh" autocomplete="off"></div>
+            <div class="field"><label for="aInc">Monthly pay before taxes ($)</label><input type="number" id="aInc" min="0" step="any" inputmode="decimal" required></div>
+            <div class="field"><label for="aInc2">Other monthly income ($)</label><input type="number" id="aInc2" min="0" step="any" inputmode="decimal"></div>
+            <div class="field"><label for="aInc2Src">Where it comes from</label><input type="text" id="aInc2Src"></div>
+          </div>
+          <div class="grid">
+            <div class="field"><label for="aVouch">Are you using a housing voucher?</label><select id="aVouch"><option>No</option><option>Yes, Housing Choice</option><option>Yes, HUD-VASH</option><option>Yes, another program</option></select></div>
+            <div class="field" id="aShareBox" hidden><label for="aShare">Your share of the rent, if known ($)</label><input type="number" id="aShare" min="0" step="any" inputmode="decimal"></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Your last 3 landlords</legend>
+          <p class="small">Start with where you live now. I call each one, and I confirm that the person I reach owns or manages the property. Friends and relatives do not count as landlord references.</p>
+          <div id="llBox" class="field" style="gap:22px"></div>
+          <div class="field"><label for="aFewer">Fewer than 3 landlords? Tell me why</label><textarea id="aFewer" placeholder="Example: I owned my home from 2015 to 2024, or this is my first rental."></textarea></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Rental and credit history</legend>
+          <div class="grid" id="qBox"></div>
+          <div class="field"><label for="aExplain">If you answered yes to any of these, explain</label><textarea id="aExplain" placeholder="What happened, when, and how it was resolved."></textarea></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Read and sign</legend>
+          <p class="notice">Signing this acknowledgment indicates that you have had the opportunity to review the landlord's tenant selection criteria. The tenant selection criteria may include factors such as criminal history, credit history, current income, and rental history. If you do not meet the selection criteria, or if you provide inaccurate or incomplete information, your application may be rejected and your application fee will not be refunded.</p>
+          <label class="agree"><input type="checkbox" id="g1" required><span>I have read the tenant selection criteria on this page and the notice above, including that pets are not allowed except for service animals.</span></label>
+          <label class="agree"><input type="checkbox" id="g2" required><span>I authorize the owner to contact my employers and my current and past landlords, and to obtain credit, eviction and criminal background reports about me to decide on this application.</span></label>
+          <label class="agree"><input type="checkbox" id="g3" required><span>Everything here is true and complete. I understand that false information or altered documents mean denial, or default if found after move-in.</span></label>
+          <div class="field"><label for="aSign">Type your full legal name to sign</label><input type="text" id="aSign" autocomplete="off" required></div>
+        </fieldset>
+
+        <p class="err" id="appErr" role="alert"></p>
+        <div class="row"><button type="submit" class="btn">Create my application</button></div>
+      </form>
+
+      <div id="appOut" hidden>
+        <h3>Your application is ready. It has not been sent yet.</h3>
+        <ol class="steps" style="margin:12px 0">
+          <li>Copy the application below.</li>
+          <li>Paste it into an email to <b class="emailText" style="overflow-wrap:anywhere"></b>.</li>
+          <li id="docStep"></li>
+          <li>Send it, then text me at <b class="phoneText"></b> so I know to look for it.</li>
+        </ol>
+        <div class="row">
+          <button type="button" class="btn" id="copyApp">Copy application</button>
+          <a class="btn alt" id="mailApp">Open email</a>
+          <span class="toast" id="appToast" role="status"></span>
+        </div>
+        <div class="out" id="appText" tabindex="0" style="margin-top:12px;overflow-wrap:anywhere"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ask">
+    <h2>Questions or a tour</h2>
+    <div class="panel">
+      <p>Call or text <b class="phoneText"></b>, or email <b class="emailText" style="overflow-wrap:anywhere"></b>. See the house before you apply if you can.</p>
+      <p class="small">The home was built in 1936. Before you sign a lease you will receive the federal lead-based paint disclosure and pamphlet, and the Texas flood disclosure.</p>
+    </div>
+  </section>
+  </div>
+
+  <div data-view="tenant" id="viewTenant" hidden>
+  <div class="alert" role="note"><strong>Emergency?</strong><span>Fire, gas smell, or anyone in danger: leave the house and call <b>911</b> first. See <a href="#emergency">Emergency steps</a>.</span></div>
+
+  <nav class="nav" aria-label="Sections">
+    <ul>
+      <li><a href="#pay">Pay rent</a></li>
+      <li><a href="#access">Getting in</a></li>
+      <li><a href="#repairs">Repairs</a></li>
+      <li><a href="#rules">House rules</a></li>
+      <li><a href="#utilities">Utilities and move-in</a></li>
+      <li><a href="#emergency">Emergency</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section id="pay">
+    <h2>Pay rent</h2>
+    <div class="panel">
+      <div class="rent"><span class="amt" id="rentAmt"></span><span class="per" id="rentDue"></span></div>
+      <p class="small" id="lateNote"></p>
+      <div class="method" id="availPay" hidden><div><div class="nm">Pay online with Avail</div><div class="sub">Pay rent, set up autopay and see past payments. I invite you when you sign the lease.</div></div><a class="btn" data-avail="tenantUrl" target="_blank" rel="noopener">Sign in to pay</a></div>
+      <div class="methods" id="methods"></div>
+      <p class="small">Put your name and <b>7305 Capitol St</b> in the memo. Keep the confirmation. A written record helps both of us.</p>
+    </div>
+    <div class="panel flat">
+      <h3>Using a Housing Choice or HUD-VASH voucher?</h3>
+      <p>The housing authority pays its share of the rent directly to the owner. You pay only your share, the amount stated in your lease. If your share changes after a recertification, send me the new letter and I will update your lease.</p>
+    </div>
+  </section>
+
+  <section id="access">
+    <h2>Getting in</h2>
+    <p class="lede">Door and garage codes are never posted on this page. They come to you in person or by text at move-in.</p>
+    <div class="panel">
+      <h3>At move-in</h3>
+      <ol class="steps">
+        <li>Meet me at the house for the walkthrough. I hand you all keys and the garage opener.</li>
+        <li>Walk every room with me and test the doors, windows, locks and smoke alarms.</li>
+        <li>Take dated photos of anything worn, scratched or broken, and send them within the number of days shown in the checklist below.</li>
+      </ol>
+    </div>
+    <div class="grid">
+      <div class="panel">
+        <h3>If you are locked out</h3>
+        <p>Call or text me. I will come or arrange entry as quickly as I can. Please do not break a window or door, and do not hire a locksmith without telling me first.</p>
+      </div>
+      <div class="panel">
+        <h3>Keys and locks</h3>
+        <p>Do not change or add locks and do not copy keys without written permission. If you lose a key, tell me the same day.</p>
+      </div>
+      <div class="panel">
+        <h3>Parking and garage</h3>
+        <p>The detached two-car garage and driveway are for your vehicles, 2 at most unless I approve more in writing. No parking on the grass and no vehicle repairs. Keep the garage door closed when you leave, and keep walkways and the street side clear.</p>
+      </div>
+      <div class="panel">
+        <h3>When the owner may enter</h3>
+        <p>For repairs, inspections or showings I will give notice as your lease states. In a real emergency, such as a leak or fire, I may enter without notice.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="repairs">
+    <h2>Request a repair</h2>
+    <p class="lede" id="repairLede">Fill this in, copy the message, and send it to me by text or email. A written message keeps a record for both of us. Attach photos when you can.</p>
+    <div class="panel" id="availRepair" hidden>
+      <h3>Request a repair or check on one</h3>
+      <p>Sign in to Avail to send a request with photos, see the status of your open requests, and look back at past ones.</p>
+      <div class="row"><a class="btn" data-avail="tenantUrl" target="_blank" rel="noopener">Open my repair requests</a></div>
+      <p class="small"><b>Do not use Avail for an emergency.</b> For water you cannot stop, sparks, no way to lock the house, or no heat or cooling in dangerous weather, call me at <b class="phoneText"></b>. For fire, a gas smell or anyone in danger, leave and call 911 first.</p>
+    </div>
+    <div class="panel">
+      <form id="repairForm" autocomplete="off">
+        <div class="grid">
+          <div class="field"><label for="rName">Your name</label><input type="text" id="rName"></div>
+          <div class="field"><label for="rPhone">Best phone number</label><input type="text" id="rPhone" inputmode="tel"></div>
+        </div>
+        <div class="field">
+          <label for="rArea">Where is the problem?</label>
+          <select id="rArea">
+            <option>Kitchen</option><option>Bathroom 1</option><option>Bathroom 2</option><option>Bedroom</option>
+            <option>Living area</option><option>Garage</option><option>Roof or ceiling</option>
+            <option>Heating or air conditioning</option><option>Plumbing or water heater</option>
+            <option>Electrical or lights</option><option>Appliance</option><option>Doors, windows or locks</option>
+            <option>Yard or fence</option><option>Other</option>
+          </select>
+        </div>
+        <fieldset>
+          <legend>How urgent is it?</legend>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="urg" value="Emergency" id="urgE"> Emergency</label>
+            <label class="opt"><input type="radio" name="urg" value="Urgent (same day or next day)" id="urgU"> Urgent</label>
+            <label class="opt"><input type="radio" name="urg" value="Routine (within a few days)" id="urgR" checked> Routine</label>
+          </div>
+          <p class="small">Emergency means water you cannot stop, a gas smell, sparks, smoke, no way to lock the house, or no heat or cooling in dangerous weather. Urgent means no hot water, a steady leak, or a failed appliance.</p>
+        </fieldset>
+        <div class="alert" id="emgWarn" hidden><strong>Do not wait for a reply.</strong><span>For danger to people, call 911. For a gas smell, leave the house first. Otherwise call me now at <span class="phoneText"></span>.</span></div>
+        <div class="field"><label for="rDesc">What is happening?</label><textarea id="rDesc" placeholder="What you see or hear, when it started, and anything you already tried."></textarea></div>
+        <div class="field"><label for="rWhen">Best times to come by</label><input type="text" id="rWhen" placeholder="Example: weekdays after 5 PM"></div>
+        <label class="opt" style="width:fit-content"><input type="checkbox" id="rEnter"> You may enter if I am not home</label>
+        <div class="row"><button type="submit" class="btn">Create message</button></div>
+      </form>
+      <div id="repairOut" hidden>
+        <div class="out" id="repairText" tabindex="0"></div>
+        <div class="row" style="margin-top:10px">
+          <button type="button" class="btn" id="copyRepair">Copy message</button>
+          <span class="toast" id="repairToast" role="status"></span>
+        </div>
+        <p class="small" style="margin-top:8px">Send it to <b class="phoneText"></b> by text, or to <b class="emailText"></b> by email. I reply <span id="replyTime"></span>.</p>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="panel flat">
+        <h3>Usually the tenant's job</h3>
+        <ul class="plain"><li>Replace the A/C filter on schedule</li><li>Light bulbs and smoke alarm batteries</li><li>Clearing small drain clogs from normal use</li><li>Mowing and yard upkeep</li></ul>
+      </div>
+      <div class="panel flat">
+        <h3>Always tell me quickly</h3>
+        <ul class="plain"><li>Water stains, drips or damp spots</li><li>Musty smells or visible mold</li><li>Pests</li><li>Anything unsafe, such as exposed wiring</li></ul>
+      </div>
+    </div>
+    <p class="small">Your lease decides who pays for which repair. This list is a general guide.</p>
+  </section>
+
+  <section id="rules">
+    <h2>House rules and lease basics</h2>
+    <div class="panel">
+      <dl class="kv" id="basics"></dl>
+    </div>
+    <div class="grid">
+      <div class="panel">
+        <h3>Pets</h3>
+        <p><b>Pets are not allowed, except for service animals.</b> That includes visiting pets and short stays. Tell me before a service animal arrives. An unapproved pet is a lease violation.</p>
+      </div>
+      <div class="panel">
+        <h3>Guests and subletting</h3>
+        <p>Only the people on the lease live here. No subletting and no short-term rentals. Guests may stay up to 5 days in a row, and no more than 10 days in any 30, without written approval.</p>
+      </div>
+      <div class="panel">
+        <h3>Changes to the home</h3>
+        <p>Ask in writing before painting, mounting heavy items, changing fixtures, or doing any work inside or outside. Small picture hooks are fine.</p>
+      </div>
+      <div class="panel">
+        <h3>Neighbors</h3>
+        <p>Keep noise reasonable, especially at night. Park without blocking driveways, and keep the yard and front porch tidy.</p>
+      </div>
+      <div class="panel">
+        <h3>Trash</h3>
+        <p id="trashText">Trash service is handled by the owner. Put bins out only on collection day and bring them back the same day.</p>
+      </div>
+      <div class="panel">
+        <h3>Insurance</h3>
+        <p>My insurance covers the building, not your belongings. Renters insurance with at least $100,000 of liability cover is required. Show me proof before you get the keys and keep it active for the whole lease.</p>
+      </div>
+    </div>
+    <p class="small">If this page and your signed lease ever differ, the lease controls.</p>
+  </section>
+
+  <section id="utilities">
+    <h2>Utilities and move-in</h2>
+    <p class="lede">Utilities are in your name from your move-in date. Set them up a week before, so nothing is off on day one.</p>
+    <div class="table">
+      <table>
+        <thead><tr><th>Service</th><th>Who pays</th><th>What to do</th></tr></thead>
+        <tbody>
+          <tr><td><b>Electricity</b></td><td>Tenant</td><td>Pick a plan from a licensed Texas provider (Power to Choose is the state comparison site) for the address, with the start date set to move-in day. The wires and meter belong to CenterPoint Energy.</td></tr>
+          <tr><td><b>Natural gas</b></td><td>Tenant</td><td>The stove, heat and water heater run on gas. Open the account with the gas utility for this address before move-in.</td></tr>
+          <tr><td><b>Water and sewer</b></td><td>Tenant</td><td>Open the account with the City of Houston for the address.</td></tr>
+          <tr><td><b>Trash</b></td><td>Owner</td><td>Nothing to set up.</td></tr>
+          <tr><td><b>Lawn care</b></td><td>Tenant</td><td>Mow, edge and keep the yard tidy.</td></tr>
+          <tr><td><b>Pest control</b></td><td>Owner</td><td>Tell me if you see pests, and I will arrange treatment.</td></tr>
+          <tr><td><b>Internet and TV</b></td><td>Tenant</td><td>Your choice of provider. Ask before drilling or running wires outside.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="panel">
+      <h3>Shutoffs and panels</h3>
+      <dl class="kv" id="locations"></dl>
+    </div>
+    <div class="panel">
+      <div class="row" style="justify-content:space-between"><h3>Move-in checklist</h3><span class="small" id="checkCount"></span></div>
+      <div class="bar" aria-hidden="true"><i id="checkBar"></i></div>
+      <div id="checklist"></div>
+      <p class="small">Your ticks are saved on this device only.</p>
+    </div>
+  </section>
+
+  <section id="emergency">
+    <h2>Emergency steps</h2>
+    <div class="grid">
+      <div class="panel">
+        <h3>Gas smell</h3>
+        <ol class="steps"><li>Do not touch switches, flames or phones inside.</li><li>Everyone leaves the house now.</li><li>From outside, call 911 and the gas utility.</li><li>Then call me.</li></ol>
+      </div>
+      <div class="panel">
+        <h3>Burst pipe or flood</h3>
+        <ol class="steps"><li>Shut the main water valve. Its location is under Shutoffs above.</li><li>If water is near outlets, turn off the breaker only if you can reach it dry.</li><li>Move belongings up, take photos, call me.</li></ol>
+      </div>
+      <div class="panel">
+        <h3>Fire or smoke</h3>
+        <ol class="steps"><li>Get out and stay out.</li><li>Call 911.</li><li>Do not go back for belongings.</li><li>Call me when you are safe.</li></ol>
+      </div>
+      <div class="panel">
+        <h3>Power outage</h3>
+        <p>Check your breaker panel first. If the whole street is dark, report it to CenterPoint Energy through their outage page or the number on your electric bill, and tell me if it lasts more than a day.</p>
+      </div>
+      <div class="panel">
+        <h3>No cooling or heat</h3>
+        <p>Text me right away if it is dangerously hot or cold. Check the thermostat and the filter first. A clogged filter is a common cause.</p>
+      </div>
+      <div class="panel">
+        <h3>Storms and hurricanes</h3>
+        <p>Bring in anything loose from the yard, know your evacuation zone, and save the owner's number. Check <a href="https://www.readyharris.org" target="_blank" rel="noopener">readyharris.org</a> for alerts. After a storm, send photos of any damage the same day.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <div class="panel">
+      <dl class="kv">
+        <dt>Owner</dt><dd id="cName"></dd>
+        <dt>Phone and text</dt><dd><b class="phoneText"></b></dd>
+        <dt>Email</dt><dd><b class="emailText"></b></dd>
+        <dt>Reply time</dt><dd id="cReply"></dd>
+      </dl>
+      <div class="row">
+        <button type="button" class="btn alt" id="copyPhone">Copy phone</button>
+        <button type="button" class="btn alt" id="copyEmail">Copy email</button>
+        <span class="toast" id="contactToast" role="status"></span>
+      </div>
+      <p class="small">For emergencies call 911 first, then call me. Text is best for photos and repair requests.</p>
+    </div>
+  </section>
+
+  </div>
+
+  <footer>
+    <span id="foot"></span>
+    <span>This page is a guide. Your signed lease and Texas law control if anything here differs.</span>
+  </footer>
+</div>
+
+<script>
+/* ===== OWNER SETTINGS: change these values, then republish. Leave a payment field empty to hide it. ===== */
+const CONFIG = {
+  property: { address: "7305 Capitol St", cityLine: "Houston, TX 77011", beds: 4, baths: 2, sqft: 1548, built: 1936, garage: "Detached 2-car garage" },
+  owner: { name: "Joe Bakare", phone: "(832) 933-3234", email: "alphaprimesolutionsllc@gmail.com", replyTime: "within 24 hours, and sooner for urgent items" },
+  rent: { amount: 2500, dueDay: "1st", lateNote: "Rent must arrive in full by 11:59 PM on the 3rd. After that the late fee is $100, plus $20 for each further day, up to $300 for any one month. A returned payment costs $30." },
+  deposit: 3000,
+  payments: {
+    zelle: "",          /* Zelle email or phone, shown with a copy button */
+    cashAppUrl: "",     /* Example: https://cash.app/$yourtag */
+    venmoUrl: "",       /* Example: https://venmo.com/u/yourname */
+    cardUrl: "",        /* Link from Stripe, your bank, or another payment service */
+    cardNote: "Card payments may add a processing fee.",
+    checkPayableTo: "",
+    checkMailTo: ""
+  },
+  trashDay: "",         /* Example: "Tuesday". Leave empty if not set */
+  locations: { waterMain: "", gasShutoff: "", breakerPanel: "", acFilter: "" },  /* Filled in at the move-in walkthrough */
+  photoDays: 3,
+  /* Avail. Paste each link between the quotes. While a link is empty, the page keeps its own form. */
+  avail: {
+    applyUrl: "",         /* Your Avail application or listing link: replaces the application form */
+    tenantUrl: ""         /* Avail sign-in link for your tenant: replaces the repair form, adds online rent */
+  },
+  /* Tenant screening. These numbers feed the public criteria, so apply them the same way to everyone. */
+  screening: {
+    incomeMultiple: 3,      /* verified gross income, times the rent */
+    minCredit: 600,
+    evictionYears: 5,
+    maxLate: 2,             /* late payments allowed in the last 12 months */
+    historyMonths: 24,
+    guarantorMultiple: 5,
+    decisionDays: 7,
+    feeText: "No fee to me. The screening service shows its own report fee before you pay it.",
+    uploadUrl: ""           /* Optional secure upload link (Google Form, Dropbox file request). Leave empty to use email */
+  }
+};
+/* ======================================================================================================== */
+
+const $ = (id) => document.getElementById(id);
+const fmt = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+const P = CONFIG.property, O = CONFIG.owner;
+
+$("addr").textContent = P.address;
+$("facts").innerHTML = [P.cityLine, P.beds + " bed, " + P.baths + " bath", P.sqft.toLocaleString("en-US") + " sq ft", "Built " + P.built, P.garage].map(t => "<span>" + t + "</span>").join("");
+$("rentAmt").textContent = fmt.format(CONFIG.rent.amount);
+$("rentDue").textContent = "per month, due on the " + CONFIG.rent.dueDay;
+$("lateNote").textContent = CONFIG.rent.lateNote;
+document.querySelectorAll(".phoneText").forEach(e => e.textContent = O.phone);
+document.querySelectorAll(".emailText").forEach(e => e.textContent = O.email);
+$("replyTime").textContent = O.replyTime;
+$("cReply").textContent = "I reply " + O.replyTime + ".";
+$("cName").textContent = O.name + ", property owner";
+$("foot").textContent = P.address + ", " + P.cityLine + " · Managed by " + O.name;
+if (CONFIG.trashDay) $("trashText").textContent = "Trash service is handled by the owner. Collection day is " + CONFIG.trashDay + ". Put bins out that morning and bring them back the same day.";
+
+/* Lease basics */
+const basics = [
+  ["Monthly rent", fmt.format(CONFIG.rent.amount) + ", due on the " + CONFIG.rent.dueDay],
+  ["Security deposit", fmt.format(CONFIG.deposit)],
+  ["Home", P.beds + " bed, " + P.baths + " bath, " + P.sqft.toLocaleString("en-US") + " sq ft, " + P.garage.toLowerCase()],
+  ["Heating and cooling", "Gas heat and central air"],
+  ["Appliance fuel", "Natural gas for cooking and the water heater"],
+  ["Smoking", "No smoking or vaping inside the home or garage"],
+  ["Late fee", "$100 if rent is not received by the 3rd, then $20 a day, up to $300 a month"],
+  ["Condition form", "Return it within " + CONFIG.photoDays + " days of move-in"],
+  ["Moving out", "60 days' written notice before the lease ends"],
+  ["Inspections", "Every 3 months, with notice, to check the filter, leaks and safety items"],
+  ["Updates", "Roof, HVAC, plumbing and electrical updated in 2024"]
+];
+$("basics").innerHTML = basics.map(r => "<dt>" + r[0] + "</dt><dd>" + r[1] + "</dd>").join("");
+
+/* Shutoffs */
+const L = CONFIG.locations;
+$("locations").innerHTML = [
+  ["Main water valve", L.waterMain], ["Gas shutoff", L.gasShutoff], ["Breaker panel", L.breakerPanel], ["A/C filter", L.acFilter]
+].map(r => "<dt>" + r[0] + "</dt><dd>" + (r[1] || "I show you at the move-in walkthrough.") + "</dd>").join("");
+
+/* Copy helper with fallback */
+function copyText(text, toastEl) {
+  const done = (ok) => { toastEl.textContent = ok ? "Copied" : "Select the text and copy it"; setTimeout(() => toastEl.textContent = "", 2500); };
+  const fallback = () => {
+    const ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("readonly", "");
+    ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select();
+    let ok = false; try { ok = document.execCommand("copy"); } catch (e) {} ta.remove(); done(ok);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(() => done(true), fallback); } else { fallback(); }
+}
+
+/* Payment methods */
+(function () {
+  const p = CONFIG.payments, box = $("methods"), html = [];
+  if (p.zelle) html.push('<div class="method"><div><div class="nm">Zelle</div><div class="sub">' + p.zelle + '</div></div><button type="button" class="btn alt" data-copy="' + p.zelle + '">Copy</button></div>');
+  if (p.cardUrl) html.push('<div class="method"><div><div class="nm">Card or bank transfer</div><div class="sub">' + (p.cardNote || "") + '</div></div><a class="btn" href="' + p.cardUrl + '" target="_blank" rel="noopener">Pay online</a></div>');
+  if (p.cashAppUrl) html.push('<div class="method"><div class="nm">Cash App</div><a class="btn alt" href="' + p.cashAppUrl + '" target="_blank" rel="noopener">Open Cash App</a></div>');
+  if (p.venmoUrl) html.push('<div class="method"><div class="nm">Venmo</div><a class="btn alt" href="' + p.venmoUrl + '" target="_blank" rel="noopener">Open Venmo</a></div>');
+  if (p.checkPayableTo) html.push('<div class="method"><div><div class="nm">Check or money order</div><div class="sub">Payable to ' + p.checkPayableTo + (p.checkMailTo ? ". Mail to " + p.checkMailTo : "") + '</div></div></div>');
+  box.innerHTML = html.length ? html.join("") : '<p>Payment details come with your move-in message. If you have not received them, ask me at <b>' + O.phone + '</b>.</p>';
+  box.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", () => {
+    const t = document.createElement("span"); t.className = "toast"; b.after(t); copyText(b.dataset.copy, t);
+  }));
+})();
+
+/* Repair form */
+const form = $("repairForm"), emgWarn = $("emgWarn");
+form.addEventListener("change", () => { emgWarn.hidden = !$("urgE").checked; });
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const urg = form.querySelector('input[name="urg"]:checked').value;
+  const today = new Date().toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
+  const lines = [
+    "Repair request for " + P.address + ", " + P.cityLine,
+    "Date: " + today,
+    "From: " + ($("rName").value.trim() || "(name)") + (($("rPhone").value.trim()) ? ", " + $("rPhone").value.trim() : ""),
+    "Area: " + $("rArea").value,
+    "Urgency: " + urg,
+    "Problem: " + ($("rDesc").value.trim() || "(describe the problem)"),
+    "Best times: " + ($("rWhen").value.trim() || "Anytime"),
+    "Permission to enter if I am not home: " + ($("rEnter").checked ? "Yes" : "No, please contact me first"),
+    "Photos: attached"
+  ];
+  $("repairText").textContent = lines.join("\n");
+  $("repairOut").hidden = false;
+  $("repairOut").scrollIntoView({ behavior: "smooth", block: "nearest" });
+});
+$("copyRepair").addEventListener("click", () => copyText($("repairText").textContent, $("repairToast")));
+$("copyPhone").addEventListener("click", () => copyText(O.phone, $("contactToast")));
+$("copyEmail").addEventListener("click", () => copyText(O.email, $("contactToast")));
+
+/* Move-in checklist, saved per device */
+const items = [
+  ["elec", "Electricity set up", "Plan chosen with the start date on move-in day."],
+  ["gas", "Natural gas account opened", "Needed for the stove, heat and water heater."],
+  ["water", "Water and sewer account opened", "City of Houston, address 7305 Capitol St."],
+  ["net", "Internet ordered", "Optional, and your choice of provider."],
+  ["ins", "Renters insurance bought", "Covers your belongings and liability."],
+  ["keys", "Keys and garage opener received", "Count them at the walkthrough."],
+  ["walk", "Walked every room with the owner", "Doors, windows, locks, appliances and smoke alarms tested."],
+  ["photo", "Move-in photos sent", "Send dated photos of any existing damage within " + CONFIG.photoDays + " days."],
+  ["valves", "Found the water, gas and breaker shutoffs", "Know them before you need them."],
+  ["mail", "Address changed with the post office", "Also bank, work and ID."]
+];
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem("capitol7305-checklist") || "{}"); } catch (e) {}
+function paintProgress() {
+  const n = items.filter(i => saved[i[0]]).length;
+  $("checkCount").textContent = n + " of " + items.length + " done";
+  $("checkBar").style.width = (100 * n / items.length) + "%";
+}
+$("checklist").innerHTML = items.map(i =>
+  '<div class="check"><input type="checkbox" id="ck_' + i[0] + '"' + (saved[i[0]] ? " checked" : "") + '><label for="ck_' + i[0] + '">' + i[1] + '<span class="small">' + i[2] + '</span></label></div>').join("");
+items.forEach(i => $("ck_" + i[0]).addEventListener("change", (e) => {
+  saved[i[0]] = e.target.checked;
+  try { localStorage.setItem("capitol7305-checklist", JSON.stringify(saved)); } catch (err) {}
+  paintProgress();
+}));
+paintProgress();
+
+/* ===== Applicant side ===== */
+{
+  const S = CONFIG.screening, R = CONFIG.rent.amount, need = R * S.incomeMultiple;
+  const kv = (id, rows) => { $(id).innerHTML = rows.map(r => "<dt>" + r[0] + "</dt><dd>" + r[1] + "</dd>").join(""); };
+  $("aRent").textContent = fmt.format(R);
+  kv("aCosts", [
+    ["Security deposit", fmt.format(CONFIG.deposit)],
+    ["Due before keys", fmt.format(R + CONFIG.deposit) + " (first month and deposit) by cashier's check or electronic payment"],
+    ["Application fee", /^https:\/\//.test(CONFIG.avail.applyUrl) ? "No fee to me. Avail shows the cost of its screening report before you pay it." : S.feeText],
+    ["Utilities", "Tenant pays electricity, gas, water and internet. Owner pays trash and pest control."],
+    ["Pets", "Not allowed, except for service animals."]
+  ]);
+  $("aDecision").textContent = "You hear from me within " + S.decisionDays + " days of your complete application. I review complete applications in the order they arrive and offer the home to the first that meets every requirement.";
+  kv("critList", [
+    ["Income", "Verified household income of at least " + S.incomeMultiple + " times the rent before taxes: <b>" + fmt.format(need) + " a month</b>. Any lawful, steady source counts."],
+    ["Rental history", "At least " + S.historyMonths + " months of history I can verify, good references from your last 3 landlords, and no more than " + S.maxLate + " late payments in the last 12 months."],
+    ["Evictions", "No eviction judgment in the last " + S.evictionYears + " years, and nothing owed to a past landlord."],
+    ["Care of the home", "No past landlord reports damage beyond normal wear that you did not pay for."],
+    ["Credit", "Score of " + S.minCredit + " or higher. Medical debt and student loans are not held against you."],
+    ["Criminal history", "Convictions are reviewed one by one: what it was, how serious, how long ago, and what has happened since. Arrests without a conviction are not counted."],
+    ["Pets", "<b>Pets are not allowed, except for service animals.</b> No pet fee or deposit applies to a service animal."],
+    ["Honest application", "Every question answered, every document real. False, altered or missing information is grounds for denial."],
+    ["Renters insurance", "At least $100,000 of liability cover, with proof before you get the keys."]
+  ]);
+  $("critAlt").textContent = "You may still qualify with 12 months of proof that you paid rent on time, or with a guarantor who signs the lease guaranty, earns at least " + S.guarantorMultiple + " times the rent and has a credit score of 650 or higher. This option does not cover an eviction judgment, money owed to a landlord, or false information.";
+
+  $("llBox").innerHTML = [1, 2, 3].map(n => {
+    const q = n === 1 ? " required" : "";
+    const f = (k, label, type, extra) => '<div class="field"><label for="l' + n + k + '">' + label + '</label><input type="' + type + '" id="l' + n + k + '" autocomplete="off"' + (extra || "") + '></div>';
+    return '<div class="ll"><h4>' + ["Current landlord", "Landlord before that", "Landlord before that one"][n - 1] + '</h4><div class="grid">' +
+      f("name", "Landlord or manager name", "text", q) + f("phone", "Phone", "tel", q) + f("addr", "Address you rented", "text", q) +
+      f("rent", "Monthly rent ($)", "number", ' min="0" step="any" inputmode="decimal"' + q) + f("dates", "From and to", "text", ' placeholder="Example: May 2023 to now"' + q) + f("why", "Reason for leaving", "text", q) + '</div></div>';
+  }).join("");
+  /* A first-time renter or homeowner can explain instead of naming a landlord */
+  const llKeys = ["name", "phone", "addr", "rent", "dates", "why"];
+  const syncFewer = () => { const has = !!$("aFewer").value.trim(); llKeys.forEach(k => $("l1" + k).required = !has); };
+  $("aFewer").addEventListener("input", syncFewer);
+
+  const qs = [
+    ["qEv", "Has an eviction case ever been filed against you?"],
+    ["qOwe", "Do you owe money to any landlord?"],
+    ["qBreak", "Have you ever left before a lease ended without the landlord's agreement?"],
+    ["qLate", "Have you paid rent late in the last 12 months?"],
+    ["qDmg", "Has a landlord kept your deposit or billed you for damage?"],
+    ["qBk", "Are you in an open bankruptcy?"]
+  ];
+  $("qBox").innerHTML = qs.map(q => '<div class="field" style="align-content:space-between"><label for="' + q[0] + '">' + q[1] + '</label><select id="' + q[0] + '" required><option value="">Choose</option><option>No</option><option>Yes</option></select></div>').join("");
+
+  const share = () => { $("aShareBox").hidden = $("aVouch").value === "No"; };
+  $("aVouch").addEventListener("change", share); share();
+
+  $("docStep").textContent = "Attach your 3 latest paystubs and 2 months of bank statements, with your Social Security number and account numbers covered.";
+  if (/^https:\/\//.test(S.uploadUrl)) {
+    const a = document.createElement("a"); a.href = S.uploadUrl; a.target = "_blank"; a.rel = "noopener"; a.textContent = "secure upload page";
+    $("docStep").textContent = "Upload your 3 latest paystubs and 2 months of bank statements on the "; $("docStep").append(a, ". Cover your Social Security number and account numbers first.");
+  }
+  $("mailApp").href = "mailto:" + O.email + "?subject=" + encodeURIComponent("Rental application for " + P.address);
+
+  const val = id => $(id).value.trim();
+  const money = id => val(id) ? fmt.format(+val(id)) : "not given";
+  const fail = (msg, id) => { $("appErr").textContent = msg; $(id).focus(); };
+  $("appForm").addEventListener("input", () => { $("appErr").textContent = ""; $("appOut").hidden = true; });
+  $("appForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const short = [1, 2, 3].filter(n => !(val("l" + n + "name") && val("l" + n + "phone")));
+    if (short.length && !val("aFewer")) return fail("Add a name and phone number for each of your last 3 landlords, or explain why you have fewer.", "l" + short[0] + (val("l" + short[0] + "name") ? "phone" : "name"));
+    if (val("aAnimal") === "Yes, a pet") return fail("Pets are not allowed in this home, except for service animals.", "aAnimal");
+    if (qs.some(q => val(q[0]) === "Yes") && !val("aExplain")) return fail("You answered yes to a history question. Please explain it.", "aExplain");
+    if (val("aSign").toLowerCase().replace(/\s+/g, " ") !== val("aName").toLowerCase().replace(/\s+/g, " ")) return fail("The signature must match your full legal name above.", "aSign");
+    const inc = (+val("aInc") || 0) + (+val("aInc2") || 0), vouch = val("aVouch") !== "No";
+    const base = vouch ? +val("aShare") || 0 : R;
+    const now = new Date();
+    const L3 = [];
+    [1, 2, 3].forEach(n => {
+      if (!val("l" + n + "name")) return;
+      L3.push("", "Landlord " + n + ": " + val("l" + n + "name") + ", " + (val("l" + n + "phone") || "no phone"), "  Address rented: " + (val("l" + n + "addr") || "not given"), "  Rent: " + money("l" + n + "rent") + "   Dates: " + (val("l" + n + "dates") || "not given"), "  Reason for leaving: " + (val("l" + n + "why") || "not given"));
+    });
+    $("appText").textContent = [
+      "RENTAL APPLICATION: " + P.address + ", " + P.cityLine,
+      "Completed: " + now.toLocaleString("en-US", { dateStyle: "long", timeStyle: "short" }),
+      "", "APPLICANT",
+      "Name: " + val("aName"), "Phone: " + val("aPhone"), "Email: " + val("aEmail"), "Move-in date: " + val("aMove"),
+      "People in the home: " + val("aPeople"), "Other adults: " + val("aAdults"), "Vehicles: " + val("aCars"), "Animals: " + val("aAnimal"),
+      "", "INCOME",
+      "Employer or source: " + val("aEmp"), "Job title: " + (val("aJob") || "not given"), "Since: " + (val("aSince") || "not given"),
+      "Supervisor or HR: " + (val("aBoss") || "not given") + ", " + (val("aBossPh") || "no phone"),
+      "Monthly pay before taxes: " + money("aInc"),
+      "Other monthly income: " + (val("aInc2") ? money("aInc2") + " from " + (val("aInc2Src") || "source not given") : "none"),
+      "Voucher: " + val("aVouch") + (vouch ? ", my share " + money("aShare") : ""),
+      "Stated income, this applicant: " + fmt.format(inc) + (base ? " (" + (inc / base).toFixed(1) + " times " + (vouch ? "my share" : "the rent") + ")" : ""),
+      "", "LANDLORD REFERENCES"
+    ].concat(L3.length ? L3.slice(1) : ["None listed"], val("aFewer") ? ["", "Why fewer than 3: " + val("aFewer")] : [],
+      ["", "HISTORY"], qs.map(q => q[1] + " " + val(q[0])), val("aExplain") ? ["Explanation: " + val("aExplain")] : [],
+      ["", "SIGNED",
+       "I had the opportunity to review the landlord's tenant selection criteria, which may include criminal history, credit history, current income and rental history. I understand that if I do not meet them, or give inaccurate or incomplete information, my application may be rejected and any application fee will not be refunded.",
+       "I authorize the owner to contact my employers and my current and past landlords, and to obtain credit, eviction and criminal background reports about me for this application.",
+       "Everything in this application is true and complete.",
+       "Signature (typed): " + val("aSign") + ", " + now.toLocaleDateString("en-US")]).join("\n");
+    $("appOut").hidden = false;
+    $("appOut").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  $("copyApp").addEventListener("click", () => copyText($("appText").textContent, $("appToast")));
+
+  /* Avail: each side switches over once its link is set */
+  const av = k => /^https:\/\//.test(CONFIG.avail[k]) ? CONFIG.avail[k] : "";
+  document.querySelectorAll("[data-avail]").forEach(a => { if (av(a.dataset.avail)) a.href = av(a.dataset.avail); });
+  if (av("applyUrl")) {
+    $("availApply").hidden = false; $("appForm").closest(".panel").hidden = true;
+    $("appLede").textContent = "Applications are handled through Avail, which keeps your documents and Social Security number out of email.";
+    const li = document.querySelectorAll("#apply ol.steps li");
+    li[1].textContent = "Apply on Avail. Each person aged 18 or over who will live here sends their own application.";
+    li[2].textContent = "Upload your 3 latest paystubs and the other documents listed.";
+    li[3].textContent = "I check your income, contact your last 3 landlords, and review your credit, eviction and background report.";
+  }
+  if (av("tenantUrl")) {
+    $("availPay").hidden = false; $("availRepair").hidden = false; form.closest(".panel").hidden = true;
+    $("repairLede").textContent = "Send and follow every repair request in your Avail account, so we both have a record.";
+    if (!$("methods").querySelector(".method")) $("methods").hidden = true;
+  }
+
+  /* Two sides of the page, chosen by the link: #pay, #repairs and so on open the tenant side */
+  const route = () => {
+    const id = location.hash.slice(1), t = id && $(id), v = t && t.closest("[data-view]");
+    if (!v) return;
+    const tenant = v.dataset.view === "tenant";
+    $("viewTenant").hidden = !tenant; $("viewApply").hidden = tenant;
+    $("swTenant").setAttribute("aria-current", tenant); $("swApply").setAttribute("aria-current", !tenant);
+    if (id !== "apply" && id !== "pay") t.scrollIntoView();
+  };
+  addEventListener("hashchange", route); route();
+}
+</script>
+</body>
+</html>

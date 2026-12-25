@@ -148,9 +148,11 @@ footer .wrap{display:grid;gap:6px}
 .near{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
 .near b{display:block;font-size:clamp(1.5rem,2.6vw,1.95rem);font-weight:800;letter-spacing:-.02em;line-height:1.15;color:var(--accent)}
 .near span{display:block;margin-top:6px;font-size:.96rem}
-.maps{display:grid;gap:16px}
-.maps figure{margin:0;background:var(--tint);border-radius:14px;overflow:hidden}
-.maps figcaption{font-weight:700;padding:16px 20px 0}
+.maps{margin:0;background:var(--tint);border-radius:14px;overflow:hidden}
+.views{display:flex;gap:4px;margin:16px 16px 0;padding:4px;border-radius:12px;background:var(--surface);width:fit-content;max-width:calc(100% - 32px)}
+.views button{min-height:44px;padding:8px 18px;border:0;border-radius:9px;background:none;color:var(--ink);font:700 .98rem/1.2 var(--font-body);cursor:pointer}
+.views button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
+.reveal{font:inherit;font-weight:700;color:var(--teal);background:none;border:0;padding:4px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-align:left}
 .maps svg{display:block;width:100%;font-family:var(--font-body)}
 .maps{--rail:light-dark(#007A3D,#4CC583);--road:light-dark(#FFFFFF,#2B4752)}
 @media(max-width:860px){.near{grid-template-columns:1fr 1fr}}
@@ -166,11 +168,9 @@ footer .wrap{display:grid;gap:6px}
     <nav class="switch" aria-label="Who are you?"><a href="#apply" id="swApply" aria-current="true">Apply to rent</a><a href="#pay" id="swTenant">Current tenants</a></nav>
     <p class="note">Drawing for illustration. See the home in person before you apply.</p>
   </div>
-<svg class="house" viewBox="0 0 620 380" role="img" aria-label="Drawing of a one-story bungalow with a front porch and a detached garage">
+<svg class="house" viewBox="10 24 524 356" role="img" aria-label="Drawing of a one-story bungalow with a front porch">
 <circle cx="492" cy="78" r="34" fill="var(--glow)" opacity=".92"/>
 <g transform="translate(14 0)"><path d="M58 380l7-200h14l7 200z" fill="var(--roof)"/><path d="M75 78c34-8 62 14 62 44 26 12 28 52 2 66-14 24-44 30-64 18-22 12-54 4-62-20-26-14-22-54 6-64 0-28 26-50 56-44z" fill="var(--leaf)"/><path d="M75 78c-30-6-56 16-56 44-28 10-32 50-6 64 10-34 30-30 38-58 6-24 12-40 24-50z" fill="var(--leaf-hi)"/></g>
-<g><path d="M470 380V262h136v118z" fill="var(--wall)"/><path d="M590 262h16v118h-16z" fill="var(--brand-hi)" opacity=".25"/><path d="M454 266l84-54 82 54z" fill="var(--roof)"/><path d="M454 266h166v8H454z" fill="var(--trim)"/>
-<g fill="var(--trim)" stroke="var(--brand-hi)" stroke-opacity=".45" stroke-width="2"><path d="M482 298h50v82h-50zM542 298h50v82h-50z"/><path d="M482 318h50M482 339h50M482 360h50M542 318h50M542 339h50M542 360h50" fill="none"/></g></g>
 <path d="M126 220h316v160H126z" fill="var(--wall)"/><path d="M416 220h26v160h-26z" fill="var(--brand-hi)" opacity=".22"/>
 <path d="M364 100h26v62h-26z" fill="var(--accent)"/><path d="M360 94h34v10h-34z" fill="var(--trim)"/>
 <path d="M98 224L284 98l186 126z" fill="var(--roof)"/><path d="M98 224h372v10H98z" fill="var(--trim)"/>
@@ -223,13 +223,14 @@ footer .wrap{display:grid;gap:6px}
       <div><b>0.5 mile</b><span>Magnolia Park Transit Center: Green Line train, buses 20, 28, 38, 50 and 76. About a 10 to 12 minute walk.</span></div>
       <div><b>4.5 miles</b><span>Downtown Houston at Main St, measured in a straight line</span></div>
     </div>
-    <div class="maps">
-      <figure><figcaption>Around the house</figcaption><svg id="mapNear" role="img" aria-label="Map of the walk from 7305 Capitol St west along Capitol St to Magnolia Park Transit Center, with bus stops on Capitol St and Harrisburg Blvd"></svg></figure>
-      <figure><figcaption>Green Line to downtown</figcaption><svg id="mapCity" role="img" aria-label="Map of the Green Line from Magnolia Park Transit Center west through seven more stations to Theater District in downtown Houston"></svg></figure>
-    </div>
+    <figure class="maps" id="mapBox">
+      <div class="views" role="group" aria-label="Change the map view"><button type="button" id="vNear" aria-pressed="true">Around the house</button><button type="button" id="vCity" aria-pressed="false">Train to downtown</button></div>
+      <svg id="mapNear" role="img" aria-label="Map of the walk from 7305 Capitol St west along Capitol St to Magnolia Park Transit Center, with bus stops on Capitol St and Harrisburg Blvd"></svg>
+      <svg id="mapCity" hidden role="img" aria-label="Map of the Green Line from Magnolia Park Transit Center west through seven more stations to Theater District in downtown Houston"></svg>
+    </figure>
     <p>Green Line trains run about every 12 minutes on weekdays and every 18 minutes on weekends for most of the day.</p>
     <div class="row"><a class="btn alt" href="https://www.google.com/maps/dir/?api=1&amp;origin=7305+Capitol+St,+Houston,+TX+77011&amp;destination=Central+Station+Main,+Houston,+TX&amp;travelmode=transit" target="_blank" rel="noopener">Get transit directions downtown</a><a class="btn alt" href="https://www.ridemetro.org" target="_blank" rel="noopener">Check METRO schedules</a></div>
-    <p class="small">Maps are to scale and simplified, drawn from METRO's published stop locations. Distances and walking times are approximate. Routes and schedules change, so confirm them with METRO.</p>
+    <p class="small">The map is to scale and simplified, drawn from METRO's published stop locations. Distances and walking times are approximate. Routes and schedules change, so confirm them with METRO.</p>
   </section>
 
   <section id="criteria">
@@ -364,7 +365,7 @@ footer .wrap{display:grid;gap:6px}
     <h2>Questions or a tour</h2>
     <div class="panel">
       <p>Call or text <b class="phoneText"></b>, or email <b class="emailText" style="overflow-wrap:anywhere"></b>. See the house before you apply if you can.</p>
-      <p class="small">The home was built in 1936. Before you sign a lease you will receive the federal lead-based paint disclosure and pamphlet, and the Texas flood disclosure.</p>
+      <p class="small">Before you sign a lease you will receive the federal lead-based paint disclosure and pamphlet, and the Texas flood disclosure.</p>
     </div>
   </section>
   </div>
@@ -614,8 +615,8 @@ footer .wrap{display:grid;gap:6px}
 <script>
 /* ===== OWNER SETTINGS: change these values, then republish. Leave a payment field empty to hide it. ===== */
 const CONFIG = {
-  property: { address: "7305 Capitol St", cityLine: "Houston, TX 77011", beds: 4, baths: 2, sqft: 1548, built: 1936, garage: "Detached 2-car garage" },
-  owner: { name: "Joe Bakare", phone: "(832) 933-3234", email: "alphaprimesolutionsllc@gmail.com", replyTime: "within 24 hours, and sooner for urgent items" },
+  property: { address: "7305 Capitol St", cityLine: "Houston, TX 77011", beds: 4, baths: 2, sqft: 1548 },
+  owner: { name: "Joe", phone: atob("KDgzMikgOTMzLTMyMzQ="), email: atob("YWxwaGFwcmltZXNvbHV0aW9uc2xsY0BnbWFpbC5jb20=") /* encoded so simple scrapers miss them; use btoa("...") to change */, replyTime: "within 24 hours, and sooner for urgent items" },
   rent: { amount: 2500, dueDay: "1st", lateNote: "Rent must arrive in full by 11:59 PM on the 3rd. After that the late fee is $100, plus $20 for each further day, up to $300 for any one month. A returned payment costs $30." },
   deposit: 3000,
   payments: {
@@ -655,12 +656,10 @@ const fmt = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD",
 const P = CONFIG.property, O = CONFIG.owner;
 
 $("addr").textContent = P.address;
-$("facts").innerHTML = [P.cityLine, P.beds + " bed, " + P.baths + " bath", P.sqft.toLocaleString("en-US") + " sq ft", "Built " + P.built, P.garage].map(t => "<span>" + t + "</span>").join("");
+$("facts").innerHTML = [P.cityLine, P.beds + " bed, " + P.baths + " bath", P.sqft.toLocaleString("en-US") + " sq ft"].map(t => "<span>" + t + "</span>").join("");
 $("rentAmt").textContent = fmt.format(CONFIG.rent.amount);
 $("rentDue").textContent = "per month, due on the " + CONFIG.rent.dueDay;
 $("lateNote").textContent = CONFIG.rent.lateNote;
-document.querySelectorAll(".phoneText").forEach(e => e.textContent = O.phone);
-document.querySelectorAll(".emailText").forEach(e => e.textContent = O.email);
 $("replyTime").textContent = O.replyTime;
 $("cReply").textContent = "I reply " + O.replyTime + ".";
 $("cName").textContent = O.name + ", property owner";
@@ -671,7 +670,7 @@ if (CONFIG.trashDay) $("trashText").textContent = "Trash service is handled by t
 const basics = [
   ["Monthly rent", fmt.format(CONFIG.rent.amount) + ", due on the " + CONFIG.rent.dueDay],
   ["Security deposit", fmt.format(CONFIG.deposit)],
-  ["Home", P.beds + " bed, " + P.baths + " bath, " + P.sqft.toLocaleString("en-US") + " sq ft, " + P.garage.toLowerCase()],
+  ["Home", P.beds + " bed, " + P.baths + " bath, " + P.sqft.toLocaleString("en-US") + " sq ft"],
   ["Heating and cooling", "Gas heat and central air"],
   ["Appliance fuel", "Natural gas for cooking and the water heater"],
   ["Smoking", "No smoking or vaping inside the home or garage"],
@@ -708,15 +707,25 @@ function copyText(text, toastEl) {
   if (p.cashAppUrl) html.push('<div class="method"><div class="nm">Cash App</div><a class="btn alt" href="' + p.cashAppUrl + '" target="_blank" rel="noopener">Open Cash App</a></div>');
   if (p.venmoUrl) html.push('<div class="method"><div class="nm">Venmo</div><a class="btn alt" href="' + p.venmoUrl + '" target="_blank" rel="noopener">Open Venmo</a></div>');
   if (p.checkPayableTo) html.push('<div class="method"><div><div class="nm">Check or money order</div><div class="sub">Payable to ' + p.checkPayableTo + (p.checkMailTo ? ". Mail to " + p.checkMailTo : "") + '</div></div></div>');
-  box.innerHTML = html.length ? html.join("") : '<p>Payment details come with your move-in message. If you have not received them, ask me at <b>' + O.phone + '</b>.</p>';
+  box.innerHTML = html.length ? html.join("") : '<p>Payment details come with your move-in message. If you have not received them, ask me at <b class="phoneText"></b>.</p>';
   box.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", () => {
     const t = document.createElement("span"); t.className = "toast"; b.after(t); copyText(b.dataset.copy, t);
   }));
 })();
 
+/* Phone and email stay hidden until someone asks to see them */
+const contacts = { phone: ["Show phone number", () => "tel:" + O.phone.replace(/[^0-9]/g, "")], email: ["Show email address", () => "mailto:" + O.email] };
+function reveal(kind) {
+  document.querySelectorAll("." + kind + "Text").forEach(e => { const a = document.createElement("a"); a.href = contacts[kind][1](); a.textContent = O[kind]; e.replaceChildren(a); });
+}
+Object.keys(contacts).forEach(kind => document.querySelectorAll("." + kind + "Text").forEach(e => {
+  const b = document.createElement("button"); b.type = "button"; b.className = "reveal"; b.textContent = contacts[kind][0];
+  b.addEventListener("click", ev => { ev.preventDefault(); reveal(kind); const a = e.querySelector("a"); if (a) a.focus(); }); e.replaceChildren(b);
+}));
+
 /* Repair form */
 const form = $("repairForm"), emgWarn = $("emgWarn");
-form.addEventListener("change", () => { emgWarn.hidden = !$("urgE").checked; });
+form.addEventListener("change", () => { emgWarn.hidden = !$("urgE").checked; if ($("urgE").checked) reveal("phone"); });
 form.addEventListener("submit", (e) => {
   e.preventDefault();
   const urg = form.querySelector('input[name="urg"]:checked').value;
@@ -825,7 +834,7 @@ paintProgress();
     const a = document.createElement("a"); a.href = S.uploadUrl; a.target = "_blank"; a.rel = "noopener"; a.textContent = "secure upload page";
     $("docStep").textContent = "Upload your 3 latest paystubs and 2 months of bank statements on the "; $("docStep").append(a, ". Cover your Social Security number and account numbers first.");
   }
-  $("mailApp").href = "mailto:" + O.email + "?subject=" + encodeURIComponent("Rental application for " + P.address);
+  $("mailApp").href = "#application"; $("mailApp").addEventListener("click", () => { $("mailApp").href = "mailto:" + O.email + "?subject=" + encodeURIComponent("Rental application for " + P.address); });
 
   const val = id => $(id).value.trim();
   const money = id => val(id) ? fmt.format(+val(id)) : "not given";
@@ -952,7 +961,10 @@ paintProgress();
     g += scale(20, m.h - 16, MILE * m.k, "1 mile") + north(w - 24);
     show(el, m, w, g);
   };
-  const mapRO = new ResizeObserver(() => { near(); city(); }); mapRO.observe($("mapNear")); near(); city();
+  const draw = () => { near(); city(); };
+  const view = down => { $("mapNear").toggleAttribute("hidden", down); $("mapCity").toggleAttribute("hidden", !down); $("vNear").setAttribute("aria-pressed", !down); $("vCity").setAttribute("aria-pressed", down); draw(); };
+  $("vNear").addEventListener("click", () => view(false)); $("vCity").addEventListener("click", () => view(true));
+  let mapW = 0; const mapRO = new ResizeObserver(() => { const w = $("mapBox").clientWidth; if (w !== mapW) { mapW = w; draw(); } }); mapRO.observe($("mapBox")); draw();
 }
 </script>
 
